@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Survey Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --accent: #fd79a8;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #00b894;
+            --error: #d63031;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Noto Nastaliq Urdu",'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 1rem;
+            color: var(--dark);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transform: translateY(0);
+            transition: transform 0.5s ease;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 15px;
+            }
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 1rem;
+            }
+        }
+
+        .header h1 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 2;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+        }
+
+        .header p {
+            font-weight: 300;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            animation: pulse 8s infinite linear;
+            z-index: 1;
+        }
+
+        @keyframes pulse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .form-section {
+            padding: 1.5rem;
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .form-section {
+                padding: 1rem;
+            }
+        }
+
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+
+        @media (max-width: 600px) {
+            .form-group {
+                margin-bottom: 1rem;
+            }
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+            outline: none;
+            background-color: white;
+        }
+
+        .form-control.invalid {
+            border-color: var(--error);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .gender-options {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 600px) {
+            .gender-options {
+                gap: 0.5rem;
+            }
+        }
+
+        .gender-option {
+            flex: 1;
+            min-width: 100px;
+            position: relative;
+        }
+
+        @media (max-width: 400px) {
+            .gender-option {
+                min-width: calc(50% - 0.5rem);
+            }
+        }
+
+        .gender-option input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .gender-option label {
+            display: block;
+            padding: 0.8rem;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: clamp(0.8rem, 3vw, 0.9rem);
+        }
+
+        .gender-option input:checked + label {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .gender-option input:focus + label {
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+        }
+
+        .gender-option label.invalid {
+            border-color: var(--error);
+        }
+
+        .country-dropdown {
+            position: relative;
+        }
+
+        .country-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            max-height: 200px;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 0 0 10px 10px;
+            z-index: 10;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .country-list.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .country-item {
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+
+        .country-item:hover {
+            background: #f0f0f0;
+        }
+
+        .mcq-option {
+            margin-bottom: 0.6rem;
+            position: relative;
+        }
+
+        .mcq-option input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .mcq-option label {
+            display: block;
+            padding: 0.8rem 1rem;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+
+        .mcq-option input:checked + label {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .mcq-option input:focus + label {
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.2);
+        }
+
+        .mcq-option label.invalid {
+            border-color: var(--error);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .nav-buttons {
+                margin-top: 1rem;
+                gap: 0.5rem;
+            }
+        }
+
+        .btn {
+            padding: 0.8rem 1.2rem;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            flex: 1;
+            min-width: 120px;
+        }
+
+        @media (max-width: 400px) {
+            .btn {
+                padding: 0.7rem 1rem;
+                min-width: auto;
+            }
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        .btn:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        @media (max-width: 600px) {
+            .progress-bar {
+                margin-bottom: 1rem;
+            }
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 3px;
+        }
+
+        .confirmation-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+            padding: 1rem;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .confirmation-popup.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .confirmation-content {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            transform: scale(0.8);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        @media (max-width: 600px) {
+            .confirmation-content {
+                padding: 1.2rem;
+            }
+        }
+
+        .confirmation-popup.show .confirmation-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .confirmation-content h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+        }
+
+        .confirmation-content p {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .checkmark {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.2rem;
+            position: relative;
+        }
+
+        @media (max-width: 600px) {
+            .checkmark {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 1rem;
+            }
+        }
+
+        .checkmark-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: rgba(108, 92, 231, 0.1);
+            position: absolute;
+            animation: scaleIn 1s infinite cubic-bezier(0.36, 0.11, 0.89, 0.32);
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.5);
+                opacity: 1;
+            }
+            to {
+                transform: scale(2.5);
+                opacity: 0;
+            }
+        }
+
+        .checkmark-icon {
+            width: 40px;
+            height: 40px;
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            border-radius: 50%;
+            background: var(--success);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @media (max-width: 600px) {
+            .checkmark-icon {
+                width: 35px;
+                height: 35px;
+                top: 12.5px;
+                left: 12.5px;
+            }
+        }
+
+        .checkmark-icon::after {
+            content: '';
+            width: 15px;
+            height: 8px;
+            border-left: 3px solid white;
+            border-bottom: 3px solid white;
+            transform: rotate(-45deg);
+            position: absolute;
+            top: 13px;
+            left: 11px;
+        }
+
+        @media (max-width: 600px) {
+            .checkmark-icon::after {
+                width: 13px;
+                height: 7px;
+                top: 11px;
+                left: 10px;
+            }
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.2rem;
+            color: var(--accent);
+            animation: float 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @media (max-width: 600px) {
+            .heart {
+                font-size: 1rem;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Mobile-specific optimizations */
+        @media (max-width: 600px) {
+            body {
+                padding: 0.5rem;
+            }
+            
+            input, select, textarea, button {
+                font-size: 16px !important; /* Prevent iOS zoom on focus */
+            }
+            
+            .form-control {
+                padding: 0.7rem 0.9rem;
+            }
+            
+            .gender-option label, .mcq-option label {
+                padding: 0.7rem 0.8rem;
+            }
+        }
+
+        /* Prevent layout shift when country dropdown appears */
+        .country-dropdown {
+            min-height: 50px;
+        }
+        .mm{
+            text-align: right;
+            direction: rtl;
+        }
+    
+        
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&display=swap" rel="stylesheet">
+</head>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="animate__animated animate__fadeInDown">Welcome to Our Survey</h1>
+            <p class="animate__animated animate__fadeInUp animate__delay-1s">Your opinion matters to us!</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <form id="surveyForm">
+            <!-- Personal Info Section -->
+            <div class="form-section active" id="section1">
+                <div class="form-group">
+                    <label for="name"class="k-k">Name</label>
+                    <input type="text" id="name" class="form-control" required>
+                    <div class="error-message" id="name-error">Please enter your name</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" class="form-control" min="12" max="120" required>
+                    <div class="error-message" id="age-error">Please enter a valid age (3-120)</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="gender-options">
+                        <div class="gender-option">
+                            <input type="radio" id="male" name="gender" value="male" required>
+                            <label for="male">Male</label>
+                        </div>
+                        <div class="gender-option">
+                            <input type="radio" id="female" name="gender" value="female">
+                            <label for="female">Female</label>
+                        </div>
+                        <div class="gender-option">
+                            <input type="radio" id="other" name="gender" value="other">
+                            <label for="other">Other</label>
+                        </div>
+                    </div>
+                    <div class="error-message" id="gender-error">Please select your gender</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <div class="country-dropdown">
+                        <input type="text" id="country" class="form-control" autocomplete="off" required>
+                        <div class="country-list" id="countryList"></div>
+                    </div>
+                    <div class="error-message" id="country-error">Please select your country</div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-outline" disabled>Previous</button>
+                    <button type="button" class="btn btn-primary next-btn">Next</button>
+                </div>
+            </div>
+
+            <!-- Section 2 - Product Experience -->
+            <div class="form-section" id="section2">
+                <div class="form-group">
+                    <label class="mm">کیا آپ کو خدا کی مرضی کے مطابق زندگی گزانا پسند ہے؟</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="quality-very-satisfied" name="product_quality" value="very-satisfied" required>
+                        <label for="quality-very-satisfied">Very Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="quality-satisfied" name="product_quality" value="satisfied">
+                        <label for="quality-satisfied">Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="quality-neutral" name="product_quality" value="neutral">
+                        <label for="quality-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="quality-dissatisfied" name="product_quality" value="dissatisfied">
+                        <label for="quality-dissatisfied">Dissatisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="quality-very-dissatisfied" name="product_quality" value="very-dissatisfied">
+                        <label for="quality-very-dissatisfied">Very Dissatisfied</label>
+                    </div>
+                    <div class="error-message" id="product_quality-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>2.How would you rate the product's ease of use?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="ease-excellent" name="ease_of_use" value="excellent" required>
+                        <label for="ease-excellent">Excellent</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="ease-good" name="ease_of_use" value="good">
+                        <label for="ease-good">Good</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="ease-average" name="ease_of_use" value="average">
+                        <label for="ease-average">Average</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="ease-poor" name="ease_of_use" value="poor">
+                        <label for="ease-poor">Poor</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="ease-very-poor" name="ease_of_use" value="very-poor">
+                        <label for="ease-very-poor">Very Poor</label>
+                    </div>
+                    <div class="error-message" id="ease_of_use-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>3.How often do you use our product?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="usage-daily" name="usage_frequency" value="daily" required>
+                        <label for="usage-daily">Daily</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="usage-weekly" name="usage_frequency" value="weekly">
+                        <label for="usage-weekly">Weekly</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="usage-monthly" name="usage_frequency" value="monthly">
+                        <label for="usage-monthly">Monthly</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="usage-rarely" name="usage_frequency" value="rarely">
+                        <label for="usage-rarely">Rarely</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="usage-first-time" name="usage_frequency" value="first-time">
+                        <label for="usage-first-time">First Time</label>
+                    </div>
+                    <div class="error-message" id="usage_frequency-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>4.Would you recommend our product to others?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="recommend-definitely" name="recommendation" value="definitely" required>
+                        <label for="recommend-definitely">Definitely</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="recommend-probably" name="recommendation" value="probably">
+                        <label for="recommend-probably">Probably</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="recommend-not-sure" name="recommendation" value="not-sure">
+                        <label for="recommend-not-sure">Not Sure</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="recommend-probably-not" name="recommendation" value="probably-not">
+                        <label for="recommend-probably-not">Probably Not</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="recommend-never" name="recommendation" value="never">
+                        <label for="recommend-never">Never</label>
+                    </div>
+                    <div class="error-message" id="recommendation-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>5.How does our product compare to competitors?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="compare-much-better" name="competitor_comparison" value="much-better" required>
+                        <label for="compare-much-better">Much Better</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="compare-somewhat-better" name="competitor_comparison" value="somewhat-better">
+                        <label for="compare-somewhat-better">Somewhat Better</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="compare-similar" name="competitor_comparison" value="similar">
+                        <label for="compare-similar">Similar</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="compare-somewhat-worse" name="competitor_comparison" value="somewhat-worse">
+                        <label for="compare-somewhat-worse">Somewhat Worse</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="compare-much-worse" name="competitor_comparison" value="much-worse">
+                        <label for="compare-much-worse">Much Worse</label>
+                    </div>
+                    <div class="error-message" id="competitor_comparison-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>6.How important is our product in your daily life/work?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="importance-essential" name="product_importance" value="essential" required>
+                        <label for="importance-essential">Essential</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="importance-very-important" name="product_importance" value="very-important">
+                        <label for="importance-very-important">Very Important</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="importance-moderately" name="product_importance" value="moderately">
+                        <label for="importance-moderately">Moderately Important</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="importance-slightly" name="product_importance" value="slightly">
+                        <label for="importance-slightly">Slightly Important</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="importance-not-important" name="product_importance" value="not-important">
+                        <label for="importance-not-important">Not Important</label>
+                    </div>
+                    <div class="error-message" id="product_importance-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>7.How satisfied are you with the product's features?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="features-very-satisfied" name="features_satisfaction" value="very-satisfied" required>
+                        <label for="features-very-satisfied">Very Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="features-satisfied" name="features_satisfaction" value="satisfied">
+                        <label for="features-satisfied">Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="features-neutral" name="features_satisfaction" value="neutral">
+                        <label for="features-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="features-dissatisfied" name="features_satisfaction" value="dissatisfied">
+                        <label for="features-dissatisfied">Dissatisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="features-very-dissatisfied" name="features_satisfaction" value="very-dissatisfied">
+                        <label for="features-very-dissatisfied">Very Dissatisfied</label>
+                    </div>
+                    <div class="error-message" id="features_satisfaction-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>8.How likely are you to purchase our product again?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="repurchase-very-likely" name="repurchase_likelihood" value="very-likely" required>
+                        <label for="repurchase-very-likely">Very Likely</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="repurchase-likely" name="repurchase_likelihood" value="likely">
+                        <label for="repurchase-likely">Likely</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="repurchase-neutral" name="repurchase_likelihood" value="neutral">
+                        <label for="repurchase-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="repurchase-unlikely" name="repurchase_likelihood" value="unlikely">
+                        <label for="repurchase-unlikely">Unlikely</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="repurchase-very-unlikely" name="repurchase_likelihood" value="very-unlikely">
+                        <label for="repurchase-very-unlikely">Very Unlikely</label>
+                    </div>
+                    <div class="error-message" id="repurchase_likelihood-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>9.How would you rate the product's value for money?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="value-excellent" name="value_for_money" value="excellent" required>
+                        <label for="value-excellent">Excellent</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="value-good" name="value_for_money" value="good">
+                        <label for="value-good">Good</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="value-fair" name="value_for_money" value="fair">
+                        <label for="value-fair">Fair</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="value-poor" name="value_for_money" value="poor">
+                        <label for="value-poor">Poor</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="value-very-poor" name="value_for_money" value="very-poor">
+                        <label for="value-very-poor">Very Poor</label>
+                    </div>
+                    <div class="error-message" id="value_for_money-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>10.How satisfied are you with the product's durability?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="durability-very-satisfied" name="durability_satisfaction" value="very-satisfied" required>
+                        <label for="durability-very-satisfied">Very Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="durability-satisfied" name="durability_satisfaction" value="satisfied">
+                        <label for="durability-satisfied">Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="durability-neutral" name="durability_satisfaction" value="neutral">
+                        <label for="durability-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="durability-dissatisfied" name="durability_satisfaction" value="dissatisfied">
+                        <label for="durability-dissatisfied">Dissatisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="durability-very-dissatisfied" name="durability_satisfaction" value="very-dissatisfied">
+                        <label for="durability-very-dissatisfied">Very Dissatisfied</label>
+                    </div>
+                    <div class="error-message" id="durability_satisfaction-error">Please select an option</div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-outline prev-btn">Previous</button>
+                    <button type="button" class="btn btn-primary next-btn">Next</button>
+                </div>
+            </div>
+
+            <!-- Section 3 - Customer Service -->
+            <div class="form-section" id="section3">
+                <div class="form-group">
+                    <label>11.How satisfied are you with our customer service?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="service-very-satisfied" name="customer_service" value="very-satisfied" required>
+                        <label for="service-very-satisfied">Very Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="service-satisfied" name="customer_service" value="satisfied">
+                        <label for="service-satisfied">Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="service-neutral" name="customer_service" value="neutral">
+                        <label for="service-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="service-dissatisfied" name="customer_service" value="dissatisfied">
+                        <label for="service-dissatisfied">Dissatisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="service-very-dissatisfied" name="customer_service" value="very-dissatisfied">
+                        <label for="service-very-dissatisfied">Very Dissatisfied</label>
+                    </div>
+                    <div class="error-message" id="customer_service-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>12.How responsive is our customer support team?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="responsive-very" name="support_responsiveness" value="very-responsive" required>
+                        <label for="responsive-very">Very Responsive</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="responsive-somewhat" name="support_responsiveness" value="somewhat-responsive">
+                        <label for="responsive-somewhat">Somewhat Responsive</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="responsive-neutral" name="support_responsiveness" value="neutral">
+                        <label for="responsive-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="responsive-slow" name="support_responsiveness" value="slow">
+                        <label for="responsive-slow">Slow</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="responsive-very-slow" name="support_responsiveness" value="very-slow">
+                        <label for="responsive-very-slow">Very Slow</label>
+                    </div>
+                    <div class="error-message" id="support_responsiveness-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>13.How knowledgeable is our customer support team?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="knowledge-excellent" name="support_knowledge" value="excellent" required>
+                        <label for="knowledge-excellent">Excellent</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="knowledge-good" name="support_knowledge" value="good">
+                        <label for="knowledge-good">Good</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="knowledge-average" name="support_knowledge" value="average">
+                        <label for="knowledge-average">Average</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="knowledge-poor" name="support_knowledge" value="poor">
+                        <label for="knowledge-poor">Poor</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="knowledge-very-poor" name="support_knowledge" value="very-poor">
+                        <label for="knowledge-very-poor">Very Poor</label>
+                    </div>
+                    <div class="error-message" id="support_knowledge-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>14.How satisfied are you with our support channels (phone, email, chat)?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="channels-very-satisfied" name="support_channels" value="very-satisfied" required>
+                        <label for="channels-very-satisfied">Very Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="channels-satisfied" name="support_channels" value="satisfied">
+                        <label for="channels-satisfied">Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="channels-neutral" name="support_channels" value="neutral">
+                        <label for="channels-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="channels-dissatisfied" name="support_channels" value="dissatisfied">
+                        <label for="channels-dissatisfied">Dissatisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="channels-very-dissatisfied" name="support_channels" value="very-dissatisfied">
+                        <label for="channels-very-dissatisfied">Very Dissatisfied</label>
+                    </div>
+                    <div class="error-message" id="support_channels-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>15.How quickly are your issues resolved?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="resolution-immediate" name="issue_resolution" value="immediate" required>
+                        <label for="resolution-immediate">Immediately</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="resolution-quick" name="issue_resolution" value="quick">
+                        <label for="resolution-quick">Quickly</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="resolution-moderate" name="issue_resolution" value="moderate">
+                        <label for="resolution-moderate">Moderately Fast</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="resolution-slow" name="issue_resolution" value="slow">
+                        <label for="resolution-slow">Slowly</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="resolution-very-slow" name="issue_resolution" value="very-slow">
+                        <label for="resolution-very-slow">Very Slowly</label>
+                    </div>
+                    <div class="error-message" id="issue_resolution-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>16.How satisfied are you with our self-service options (FAQs, knowledge base)?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="selfservice-very-satisfied" name="self_service" value="very-satisfied" required>
+                        <label for="selfservice-very-satisfied">Very Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="selfservice-satisfied" name="self_service" value="satisfied">
+                        <label for="selfservice-satisfied">Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="selfservice-neutral" name="self_service" value="neutral">
+                        <label for="selfservice-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="selfservice-dissatisfied" name="self_service" value="dissatisfied">
+                        <label for="selfservice-dissatisfied">Dissatisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="selfservice-very-dissatisfied" name="self_service" value="very-dissatisfied">
+                        <label for="selfservice-very-dissatisfied">Very Dissatisfied</label>
+                    </div>
+                    <div class="error-message" id="self_service-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>17.How likely are you to contact our customer service again?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="contact-very-likely" name="contact_likelihood" value="very-likely" required>
+                        <label for="contact-very-likely">Very Likely</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="contact-likely" name="contact_likelihood" value="likely">
+                        <label for="contact-likely">Likely</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="contact-neutral" name="contact_likelihood" value="neutral">
+                        <label for="contact-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="contact-unlikely" name="contact_likelihood" value="unlikely">
+                        <label for="contact-unlikely">Unlikely</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="contact-very-unlikely" name="contact_likelihood" value="very-unlikely">
+                        <label for="contact-very-unlikely">Very Unlikely</label>
+                    </div>
+                    <div class="error-message" id="contact_likelihood-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>18.How would you rate our customer service overall?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="overall-excellent" name="service_overall" value="excellent" required>
+                        <label for="overall-excellent">Excellent</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="overall-good" name="service_overall" value="good">
+                        <label for="overall-good">Good</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="overall-average" name="service_overall" value="average">
+                        <label for="overall-average">Average</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="overall-poor" name="service_overall" value="poor">
+                        <label for="overall-poor">Poor</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="overall-very-poor" name="service_overall" value="very-poor">
+                        <label for="overall-very-poor">Very Poor</label>
+                    </div>
+                    <div class="error-message" id="service_overall-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>19.How satisfied are you with our customer service representatives' professionalism?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="professionalism-very-satisfied" name="service_professionalism" value="very-satisfied" required>
+                        <label for="professionalism-very-satisfied">Very Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="professionalism-satisfied" name="service_professionalism" value="satisfied">
+                        <label for="professionalism-satisfied">Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="professionalism-neutral" name="service_professionalism" value="neutral">
+                        <label for="professionalism-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="professionalism-dissatisfied" name="service_professionalism" value="dissatisfied">
+                        <label for="professionalism-dissatisfied">Dissatisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="professionalism-very-dissatisfied" name="service_professionalism" value="very-dissatisfied">
+                        <label for="professionalism-very-dissatisfied">Very Dissatisfied</label>
+                    </div>
+                    <div class="error-message" id="service_professionalism-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>20.How satisfied are you with our customer service availability?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="availability-very-satisfied" name="service_availability" value="very-satisfied" required>
+                        <label for="availability-very-satisfied">Very Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="availability-satisfied" name="service_availability" value="satisfied">
+                        <label for="availability-satisfied">Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="availability-neutral" name="service_availability" value="neutral">
+                        <label for="availability-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="availability-dissatisfied" name="service_availability" value="dissatisfied">
+                        <label for="availability-dissatisfied">Dissatisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="availability-very-dissatisfied" name="service_availability" value="very-dissatisfied">
+                        <label for="availability-very-dissatisfied">Very Dissatisfied</label>
+                    </div>
+                    <div class="error-message" id="service_availability-error">Please select an option</div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-outline prev-btn">Previous</button>
+                    <button type="button" class="btn btn-primary next-btn">Next</button>
+                </div>
+            </div>
+
+            <!-- Section 4 - Website Experience -->
+            <div class="form-section" id="section4">
+                <div class="form-group">
+                    <label>21.How easy is it to navigate our website?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="nav-very-easy" name="website_navigation" value="very-easy" required>
+                        <label for="nav-very-easy">Very Easy</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="nav-easy" name="website_navigation" value="easy">
+                        <label for="nav-easy">Easy</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="nav-neutral" name="website_navigation" value="neutral">
+                        <label for="nav-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="nav-difficult" name="website_navigation" value="difficult">
+                        <label for="nav-difficult">Difficult</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="nav-very-difficult" name="website_navigation" value="very-difficult">
+                        <label for="nav-very-difficult">Very Difficult</label>
+                    </div>
+                    <div class="error-message" id="website_navigation-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>22.How would you rate the design of our website?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="design-excellent" name="website_design" value="excellent" required>
+                        <label for="design-excellent">Excellent</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="design-good" name="website_design" value="good">
+                        <label for="design-good">Good</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="design-average" name="website_design" value="average">
+                        <label for="design-average">Average</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="design-poor" name="website_design" value="poor">
+                        <label for="design-poor">Poor</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="design-very-poor" name="website_design" value="very-poor">
+                        <label for="design-very-poor">Very Poor</label>
+                    </div>
+                    <div class="error-message" id="website_design-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label>23.How satisfied are you with the website's loading speed?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="speed-very-satisfied" name="website_speed" value="very-satisfied" required>
+                        <label for="speed-very-satisfied">Very Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="speed-satisfied" name="website_speed" value="satisfied">
+                        <label for="speed-satisfied">Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="speed-neutral" name="website_speed" value="neutral">
+                        <label for="speed-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="speed-dissatisfied" name="website_speed" value="dissatisfied">
+                        <label for="speed-dissatisfied">Dissatisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="speed-very-dissatisfied" name="website_speed" value="very-dissatisfied">
+                        <label for="speed-very-dissatisfied">Very Dissatisfied</label>
+                    </div>
+                    <div class="error-message" id="website_speed-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>24.<b>How easy is it to find information on our website?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="info-very-easy" name="website_info" value="very-easy" required>
+                        <label for="info-very-easy">Very Easy</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="info-easy" name="website_info" value="easy">
+                        <label for="info-easy">Easy</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="info-neutral" name="website_info" value="neutral">
+                        <label for="info-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="info-difficult" name="website_info" value="difficult">
+                        <label for="info-difficult">Difficult</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="info-very-difficult" name="website_info" value="very-difficult">
+                        <label for="info-very-difficult">Very Difficult</label>
+                    </div>
+                    <div class="error-message" id="website_info-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>25.</b>How satisfied are you with our website's mobile experience?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="mobile-very-satisfied" name="mobile_experience" value="very-satisfied" required>
+                        <label for="mobile-very-satisfied">Very Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="mobile-satisfied" name="mobile_experience" value="satisfied">
+                        <label for="mobile-satisfied">Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="mobile-neutral" name="mobile_experience" value="neutral">
+                        <label for="mobile-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="mobile-dissatisfied" name="mobile_experience" value="dissatisfied">
+                        <label for="mobile-dissatisfied">Dissatisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="mobile-very-dissatisfied" name="mobile_experience" value="very-dissatisfied">
+                        <label for="mobile-very-dissatisfied">Very Dissatisfied</label>
+                    </div>
+                    <div class="error-message" id="mobile_experience-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>27.</b>How would you rate the checkout process on our website?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="checkout-excellent" name="checkout_process" value="excellent" required>
+                        <label for="checkout-excellent">Excellent</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="checkout-good" name="checkout_process" value="good">
+                        <label for="checkout-good">Good</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="checkout-average" name="checkout_process" value="average">
+                        <label for="checkout-average">Average</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="checkout-poor" name="checkout_process" value="poor">
+                        <label for="checkout-poor">Poor</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="checkout-very-poor" name="checkout_process" value="very-poor">
+                        <label for="checkout-very-poor">Very Poor</label>
+                    </div>
+                    <div class="error-message" id="checkout_process-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>28.</b>How satisfied are you with our product search functionality?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="search-very-satisfied" name="search_functionality" value="very-satisfied" required>
+                        <label for="search-very-satisfied">Very Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="search-satisfied" name="search_functionality" value="satisfied">
+                        <label for="search-satisfied">Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="search-neutral" name="search_functionality" value="neutral">
+                        <label for="search-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="search-dissatisfied" name="search_functionality" value="dissatisfied">
+                        <label for="search-dissatisfied">Dissatisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="search-very-dissatisfied" name="search_functionality" value="very-dissatisfied">
+                        <label for="search-very-dissatisfied">Very Dissatisfied</label>
+                    </div>
+                    <div class="error-message" id="search_functionality-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>29.</b>How would you rate the website's content quality?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="content-excellent" name="content_quality" value="excellent" required>
+                        <label for="content-excellent">Excellent</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="content-good" name="content_quality" value="good">
+                        <label for="content-good">Good</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="content-average" name="content_quality" value="average">
+                        <label for="content-average">Average</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="content-poor" name="content_quality" value="poor">
+                        <label for="content-poor">Poor</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="content-very-poor" name="content_quality" value="very-poor">
+                        <label for="content-very-poor">Very Poor</label>
+                    </div>
+                    <div class="error-message" id="content_quality-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>30.</b>How satisfied are you with our website's security features?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="security-very-satisfied" name="website_security" value="very-satisfied" required>
+                        <label for="security-very-satisfied">Very Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="security-satisfied" name="website_security" value="satisfied">
+                        <label for="security-satisfied">Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="security-neutral" name="website_security" value="neutral">
+                        <label for="security-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="security-dissatisfied" name="website_security" value="dissatisfied">
+                        <label for="security-dissatisfied">Dissatisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="security-very-dissatisfied" name="website_security" value="very-dissatisfied">
+                        <label for="security-very-dissatisfied">Very Dissatisfied</label>
+                    </div>
+                    <div class="error-message" id="website_security-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>31.</b>How likely are you to visit our website again?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="visit-very-likely" name="website_revisit" value="very-likely" required>
+                        <label for="visit-very-likely">Very Likely</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="visit-likely" name="website_revisit" value="likely">
+                        <label for="visit-likely">Likely</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="visit-neutral" name="website_revisit" value="neutral">
+                        <label for="visit-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="visit-unlikely" name="website_revisit" value="unlikely">
+                        <label for="visit-unlikely">Unlikely</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="visit-very-unlikely" name="website_revisit" value="very-unlikely">
+                        <label for="visit-very-unlikely">Very Unlikely</label>
+                    </div>
+                    <div class="error-message" id="website_revisit-error">Please select an option</div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-outline prev-btn">Previous</button>
+                    <button type="button" class="btn btn-primary next-btn">Next</button>
+                </div>
+            </div>
+
+            <!-- Section 5 - Pricing & Value -->
+            <div class="form-section" id="section5">
+                <div class="form-group">
+                    <label><b>32.</b>How would you rate our pricing compared to competitors?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="pricing-much-better" name="pricing_comparison" value="much-better" required>
+                        <label for="pricing-much-better">Much Better</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="pricing-somewhat-better" name="pricing_comparison" value="somewhat-better">
+                        <label for="pricing-somewhat-better">Somewhat Better</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="pricing-similar" name="pricing_comparison" value="similar">
+                        <label for="pricing-similar">Similar</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="pricing-somewhat-worse" name="pricing_comparison" value="somewhat-worse">
+                        <label for="pricing-somewhat-worse">Somewhat Worse</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="pricing-much-worse" name="pricing_comparison" value="much-worse">
+                        <label for="pricing-much-worse">Much Worse</label>
+                    </div>
+                    <div class="error-message" id="pricing_comparison-error">Please select an option</div>
+                </div>
+
+<div class="form-group">
+    <label><b>33.</b> How would you rate the value for money of our products?</label>
+    <div class="mcq-option">
+        <input type="radio" id="value-rating-excellent" name="value_rating" value="excellent" required>
+        <label for="value-rating-excellent">Excellent</label>
+    </div>
+    <div class="mcq-option">
+        <input type="radio" id="value-rating-good" name="value_rating" value="good">
+        <label for="value-rating-good">Good</label>
+    </div>
+    <div class="mcq-option">
+        <input type="radio" id="value-rating-average" name="value_rating" value="average">
+        <label for="value-rating-average">Average</label>
+    </div>
+    <div class="mcq-option">
+        <input type="radio" id="value-rating-poor" name="value_rating" value="poor">
+        <label for="value-rating-poor">Poor</label>
+    </div>
+    <div class="mcq-option">
+        <input type="radio" id="value-rating-very-poor" name="value_rating" value="very-poor">
+        <label for="value-rating-very-poor">Very Poor</label>
+    </div>
+    <div class="error-message" id="value_rating-error">Please select an option</div>
+</div>
+                <div class="form-group">
+                    <label><b>34.</b>How satisfied are you with our discount and promotion offers?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="discounts-very-satisfied" name="discount_satisfaction" value="very-satisfied" required>
+                        <label for="discounts-very-satisfied">Very Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="discounts-satisfied" name="discount_satisfaction" value="satisfied">
+                        <label for="discounts-satisfied">Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="discounts-neutral" name="discount_satisfaction" value="neutral">
+                        <label for="discounts-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="discounts-dissatisfied" name="discount_satisfaction" value="dissatisfied">
+                        <label for="discounts-dissatisfied">Dissatisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="discounts-very-dissatisfied" name="discount_satisfaction" value="very-dissatisfied">
+                        <label for="discounts-very-dissatisfied">Very Dissatisfied</label>
+                    </div>
+                    <div class="error-message" id="discount_satisfaction-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>35.</b>How transparent do you find our pricing structure?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="transparency-very" name="pricing_transparency" value="very-transparent" required>
+                        <label for="transparency-very">Very Transparent</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="transparency-somewhat" name="pricing_transparency" value="somewhat-transparent">
+                        <label for="transparency-somewhat">Somewhat Transparent</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="transparency-neutral" name="pricing_transparency" value="neutral">
+                        <label for="transparency-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="transparency-not-very" name="pricing_transparency" value="not-very-transparent">
+                        <label for="transparency-not-very">Not Very Transparent</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="transparency-not-at-all" name="pricing_transparency" value="not-at-all-transparent">
+                        <label for="transparency-not-at-all">Not At All Transparent</label>
+                    </div>
+                    <div class="error-message" id="pricing_transparency-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>36.</b>How fair do you think our pricing is?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="fairness-very" name="pricing_fairness" value="very-fair" required>
+                        <label for="fairness-very">Very Fair</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="fairness-somewhat" name="pricing_fairness" value="somewhat-fair">
+                        <label for="fairness-somewhat">Somewhat Fair</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="fairness-neutral" name="pricing_fairness" value="neutral">
+                        <label for="fairness-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="fairness-not-very" name="pricing_fairness" value="not-very-fair">
+                        <label for="fairness-not-very">Not Very Fair</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="fairness-not-at-all" name="pricing_fairness" value="not-at-all-fair">
+                        <label for="fairness-not-at-all">Not At All Fair</label>
+                    </div>
+                    <div class="error-message" id="pricing_fairness-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>37.</b>How satisfied are you with our payment options?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="payment-very-satisfied" name="payment_options" value="very-satisfied" required>
+                        <label for="payment-very-satisfied">Very Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="payment-satisfied" name="payment_options" value="satisfied">
+                        <label for="payment-satisfied">Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="payment-neutral" name="payment_options" value="neutral">
+                        <label for="payment-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="payment-dissatisfied" name="payment_options" value="dissatisfied">
+                        <label for="payment-dissatisfied">Dissatisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="payment-very-dissatisfied" name="payment_options" value="very-dissatisfied">
+                        <label for="payment-very-dissatisfied">Very Dissatisfied</label>
+                    </div>
+                    <div class="error-message" id="payment_options-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+    <label><b>37.</b> How likely are you to purchase from us again based on price?</label>
+    <div class="mcq-option">
+        <input type="radio" id="price-repurchase-very-likely" name="price_repurchase" value="very-likely" required>
+        <label for="price-repurchase-very-likely">Very Likely</label>
+    </div>
+    <div class="mcq-option">
+        <input type="radio" id="price-repurchase-likely" name="price_repurchase" value="likely">
+        <label for="price-repurchase-likely">Likely</label>
+    </div>
+    <div class="mcq-option">
+        <input type="radio" id="price-repurchase-neutral" name="price_repurchase" value="neutral">
+        <label for="price-repurchase-neutral">Neutral</label>
+    </div>
+    <div class="mcq-option">
+        <input type="radio" id="price-repurchase-unlikely" name="price_repurchase" value="unlikely">
+        <label for="price-repurchase-unlikely">Unlikely</label>
+    </div>
+    <div class="mcq-option">
+        <input type="radio" id="price-repurchase-very-unlikely" name="price_repurchase" value="very-unlikely">
+        <label for="price-repurchase-very-unlikely">Very Unlikely</label>
+    </div>
+    <div class="error-message" id="price_repurchase-error">Please select an option</div>
+</div>
+
+                <div class="form-group">
+                    <label><b>38.</b>How would you rate our shipping costs?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="shipping-excellent" name="shipping_costs" value="excellent" required>
+                        <label for="shipping-excellent">Excellent</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="shipping-good" name="shipping_costs" value="good">
+                        <label for="shipping-good">Good</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="shipping-average" name="shipping_costs" value="average">
+                        <label for="shipping-average">Average</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="shipping-poor" name="shipping_costs" value="poor">
+                        <label for="shipping-poor">Poor</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="shipping-very-poor" name="shipping_costs" value="very-poor">
+                        <label for="shipping-very-poor">Very Poor</label>
+                    </div>
+                    <div class="error-message" id="shipping_costs-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>39.</b>How satisfied are you with our return/refund policy?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="returns-very-satisfied" name="return_policy" value="very-satisfied" required>
+                        <label for="returns-very-satisfied">Very Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="returns-satisfied" name="return_policy" value="satisfied">
+                        <label for="returns-satisfied">Satisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="returns-neutral" name="return_policy" value="neutral">
+                        <label for="returns-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="returns-dissatisfied" name="return_policy" value="dissatisfied">
+                        <label for="returns-dissatisfied">Dissatisfied</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="returns-very-dissatisfied" name="return_policy" value="very-dissatisfied">
+                        <label for="returns-very-dissatisfied">Very Dissatisfied</label>
+                    </div>
+                    <div class="error-message" id="return_policy-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>40.</b>How would you rate our overall pricing strategy?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="strategy-excellent" name="pricing_strategy" value="excellent" required>
+                        <label for="strategy-excellent">Excellent</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="strategy-good" name="pricing_strategy" value="good">
+                        <label for="strategy-good">Good</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="strategy-average" name="pricing_strategy" value="average">
+                        <label for="strategy-average">Average</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="strategy-poor" name="pricing_strategy" value="poor">
+                        <label for="strategy-poor">Poor</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="strategy-very-poor" name="pricing_strategy" value="very-poor">
+                        <label for="strategy-very-poor">Very Poor</label>
+                    </div>
+                    <div class="error-message" id="pricing_strategy-error">Please select an option</div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-outline prev-btn">Previous</button>
+                    <button type="button" class="btn btn-primary next-btn">Next</button>
+                </div>
+            </div>
+
+            <!-- Section 6 - Brand Perception -->
+            <div class="form-section" id="section6">
+                <div class="form-group">
+                    <label><b>41.</b>How familiar are you with our brand?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="familiar-very" name="brand_familiarity" value="very-familiar" required>
+                        <label for="familiar-very">Very Familiar</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="familiar-somewhat" name="brand_familiarity" value="somewhat-familiar">
+                        <label for="familiar-somewhat">Somewhat Familiar</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="familiar-neutral" name="brand_familiarity" value="neutral">
+                        <label for="familiar-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="familiar-not-very" name="brand_familiarity" value="not-very-familiar">
+                        <label for="familiar-not-very">Not Very Familiar</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="familiar-not-at-all" name="brand_familiarity" value="not-at-all-familiar">
+                        <label for="familiar-not-at-all">Not At All Familiar</label>
+                    </div>
+                    <div class="error-message" id="brand_familiarity-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>42.</b>How would you rate our brand reputation?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="reputation-excellent" name="brand_reputation" value="excellent" required>
+                        <label for="reputation-excellent">Excellent</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="reputation-good" name="brand_reputation" value="good">
+                        <label for="reputation-good">Good</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="reputation-average" name="brand_reputation" value="average">
+                        <label for="reputation-average">Average</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="reputation-poor" name="brand_reputation" value="poor">
+                        <label for="reputation-poor">Poor</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="reputation-very-poor" name="brand_reputation" value="very-poor">
+                        <label for="reputation-very-poor">Very Poor</label>
+                    </div>
+                    <div class="error-message" id="brand_reputation-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>43.</b>How likely are you to recommend our brand to others?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="brand-recommend-very-likely" name="brand_recommendation" value="very-likely" required>
+                        <label for="brand-recommend-very-likely">Very Likely</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="brand-recommend-likely" name="brand_recommendation" value="likely">
+                        <label for="brand-recommend-likely">Likely</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="brand-recommend-neutral" name="brand_recommendation" value="neutral">
+                        <label for="brand-recommend-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="brand-recommend-unlikely" name="brand_recommendation" value="unlikely">
+                        <label for="brand-recommend-unlikely">Unlikely</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="brand-recommend-very-unlikely" name="brand_recommendation" value="very-unlikely">
+                        <label for="brand-recommend-very-unlikely">Very Unlikely</label>
+                    </div>
+                    <div class="error-message" id="brand_recommendation-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>44.</b>How would you describe our brand personality?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="personality-innovative" name="brand_personality" value="innovative" required>
+                        <label for="personality-innovative">Innovative</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="personality-reliable" name="brand_personality" value="reliable">
+                        <label for="personality-reliable">Reliable</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="personality-friendly" name="brand_personality" value="friendly">
+                        <label for="personality-friendly">Friendly</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="personality-luxury" name="brand_personality" value="luxury">
+                        <label for="personality-luxury">Luxury</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="personality-other" name="brand_personality" value="other">
+                        <label for="personality-other">Other</label>
+                    </div>
+                    <div class="error-message" id="brand_personality-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>45.</b>How trustworthy do you find our brand?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="trust-very" name="brand_trust" value="very-trustworthy" required>
+                        <label for="trust-very">Very Trustworthy</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="trust-somewhat" name="brand_trust" value="somewhat-trustworthy">
+                        <label for="trust-somewhat">Somewhat Trustworthy</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="trust-neutral" name="brand_trust" value="neutral">
+                        <label for="trust-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="trust-not-very" name="brand_trust" value="not-very-trustworthy">
+                        <label for="trust-not-very">Not Very Trustworthy</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="trust-not-at-all" name="brand_trust" value="not-at-all-trustworthy">
+                        <label for="trust-not-at-all">Not At All Trustworthy</label>
+                    </div>
+                    <div class="error-message" id="brand_trust-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>46.</b>How would you rate our brand's social responsibility?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="responsibility-excellent" name="social_responsibility" value="excellent" required>
+                        <label for="responsibility-excellent">Excellent</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="responsibility-good" name="social_responsibility" value="good">
+                        <label for="responsibility-good">Good</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="responsibility-average" name="social_responsibility" value="average">
+                        <label for="responsibility-average">Average</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="responsibility-poor" name="social_responsibility" value="poor">
+                        <label for="responsibility-poor">Poor</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="responsibility-very-poor" name="social_responsibility" value="very-poor">
+                        <label for="responsibility-very-poor">Very Poor</label>
+                    </div>
+                    <div class="error-message" id="social_responsibility-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>47.</b>How distinctive is our brand from competitors?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="distinct-very" name="brand_distinctiveness" value="very-distinct" required>
+                        <label for="distinct-very">Very Distinct</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="distinct-somewhat" name="brand_distinctiveness" value="somewhat-distinct">
+                        <label for="distinct-somewhat">Somewhat Distinct</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="distinct-neutral" name="brand_distinctiveness" value="neutral">
+                        <label for="distinct-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="distinct-not-very" name="brand_distinctiveness" value="not-very-distinct">
+                        <label for="distinct-not-very">Not Very Distinct</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="distinct-not-at-all" name="brand_distinctiveness" value="not-at-all-distinct">
+                        <label for="distinct-not-at-all">Not At All Distinct</label>
+                    </div>
+                    <div class="error-message" id="brand_distinctiveness-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>48.</b>How would you rate our brand's advertising?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="advertising-excellent" name="brand_advertising" value="excellent" required>
+                        <label for="advertising-excellent">Excellent</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="advertising-good" name="brand_advertising" value="good">
+                        <label for="advertising-good">Good</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="advertising-average" name="brand_advertising" value="average">
+                        <label for="advertising-average">Average</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="advertising-poor" name="brand_advertising" value="poor">
+                        <label for="advertising-poor">Poor</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="advertising-very-poor" name="brand_advertising" value="very-poor">
+                        <label for="advertising-very-poor">Very Poor</label>
+                    </div>
+                    <div class="error-message" id="brand_advertising-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>49.</b>How emotionally connected do you feel to our brand?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="connection-very" name="emotional_connection" value="very-connected" required>
+                        <label for="connection-very">Very Connected</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="connection-somewhat" name="emotional_connection" value="somewhat-connected">
+                        <label for="connection-somewhat">Somewhat Connected</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="connection-neutral" name="emotional_connection" value="neutral">
+                        <label for="connection-neutral">Neutral</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="connection-not-very" name="emotional_connection" value="not-very-connected">
+                        <label for="connection-not-very">Not Very Connected</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="connection-not-at-all" name="emotional_connection" value="not-at-all-connected">
+                        <label for="connection-not-at-all">Not At All Connected</label>
+                    </div>
+                    <div class="error-message" id="emotional_connection-error">Please select an option</div>
+                </div>
+
+                <div class="form-group">
+                    <label><b>50.</b>How would you rate our brand overall?</label>
+                    <div class="mcq-option">
+                        <input type="radio" id="brand-overall-excellent" name="brand_overall" value="excellent" required>
+                        <label for="brand-overall-excellent">Excellent</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="brand-overall-good" name="brand_overall" value="good">
+                        <label for="brand-overall-good">Good</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="brand-overall-average" name="brand_overall" value="average">
+                        <label for="brand-overall-average">Average</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="brand-overall-poor" name="brand_overall" value="poor">
+                        <label for="brand-overall-poor">Poor</label>
+                    </div>
+                    <div class="mcq-option">
+                        <input type="radio" id="brand-overall-very-poor" name="brand_overall" value="very-poor">
+                        <label for="brand-overall-very-poor">Very Poor</label>
+                    </div>
+                    <div class="error-message" id="brand_overall-error">Please select an option</div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button type="button" class="btn btn-outline prev-btn">Previous</button>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Confirmation Popup -->
+    <div class="confirmation-popup" id="confirmationPopup">
+        <div class="confirmation-content">
+            <div class="checkmark">
+                <div class="checkmark-circle"></div>
+                <div class="checkmark-circle" style="animation-delay: 0.3s"></div>
+                <div class="checkmark-circle" style="animation-delay: 0.6s"></div>
+                <div class="checkmark-icon"></div>
+            </div>
+            <h2>Thank You!</h2>
+            <p>Your response has been recorded successfully. We appreciate your time and feedback!</p>
+            <button class="btn btn-primary" id="closePopup">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Countries data
+        const countries = [
+            "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", 
+            "Antigua and Barbuda", "Argentina", "Armenia", "Australia", 
+            "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", 
+            "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan", 
+            "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil", 
+            "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Côte d'Ivoire", 
+            "Cabo Verde", "Cambodia", "Cameroon", "Canada", "Central African Republic", 
+            "Chad", "Chile", "China", "Colombia", "Comoros", "Congo (Congo-Brazzaville)", 
+            "Costa Rica", "Croatia", "Cuba", "Cyprus", "Czechia (Czech Republic)", 
+            "Democratic Republic of the Congo", "Denmark", "Djibouti", "Dominica", 
+            "Dominican Republic", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", 
+            "Eritrea", "Estonia", "Eswatini (fmr. Swaziland)", "Ethiopia", "Fiji", 
+            "Finland", "France", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", 
+            "Greece", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana", 
+            "Haiti", "Holy See", "Honduras", "Hungary", "Iceland", "India", 
+            "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy", "Jamaica", 
+            "Japan", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kuwait", 
+            "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", 
+            "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Madagascar", 
+            "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", 
+            "Mauritania", "Mauritius", "Mexico", "Micronesia", "Moldova", "Monaco", 
+            "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar (formerly Burma)", 
+            "Namibia", "Nauru", "Nepal", "Netherlands", "New Zealand", "Nicaragua", 
+            "Niger", "Nigeria", "North Korea", "North Macedonia", "Norway", "Oman", 
+            "Pakistan", "Palau", "Palestine State", "Panama", "Papua New Guinea", 
+            "Paraguay", "Peru", "Philippines", "Poland", "Portugal", "Qatar", 
+            "Romania", "Russia", "Rwanda", "Saint Kitts and Nevis", "Saint Lucia", 
+            "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe", 
+            "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", 
+            "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", 
+            "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", 
+            "Sweden", "Switzerland", "Syria", "Tajikistan", "Tanzania", "Thailand", 
+            "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", 
+            "Turkey", "Turkmenistan", "Tuvalu", "Uganda", "Ukraine", "United Arab Emirates", 
+            "United Kingdom", "United States of America", "Uruguay", "Uzbekistan", 
+            "Vanuatu", "Venezuela", "Vietnam", "Yemen", "Zambia", "Zimbabwe"
+        ];
+
+        // DOM Elements
+        const countryInput = document.getElementById('country');
+        const countryList = document.getElementById('countryList');
+        const formSections = document.querySelectorAll('.form-section');
+        const nextBtns = document.querySelectorAll('.next-btn');
+        const prevBtns = document.querySelectorAll('.prev-btn');
+        const progressBar = document.getElementById('progress');
+        const surveyForm = document.getElementById('surveyForm');
+        const confirmationPopup = document.getElementById('confirmationPopup');
+        const closePopupBtn = document.getElementById('closePopup');
+
+        // Current section index
+        let currentSection = 0;
+
+        // Initialize form
+        function initForm() {
+            updateProgressBar();
+            setupCountryDropdown();
+            setupNavigation();
+            setupFormSubmission();
+            preventZoomOnFocus();
+        }
+
+        // Prevent iOS zoom on input focus
+        function preventZoomOnFocus() {
+            if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+                document.addEventListener('focus', function(e) {
+                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') {
+                        const element = e.target;
+                        const fontSize = window.getComputedStyle(element).fontSize;
+                        if (parseInt(fontSize) < 16) {
+                            element.style.fontSize = '16px';
+                            element.addEventListener('blur', function() {
+                                element.style.fontSize = '';
+                            }, { once: true });
+                        }
+                    }
+                }, true);
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((currentSection + 1) / formSections.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // Setup country dropdown
+        function setupCountryDropdown() {
+            countryInput.addEventListener('input', function(e) {
+                const input = e.target.value.toLowerCase();
+                if (input.length === 0) {
+                    countryList.classList.remove('show');
+                    return;
+                }
+
+                const filteredCountries = countries.filter(country => 
+                    country.toLowerCase().startsWith(input)
+                );
+
+                renderCountryList(filteredCountries);
+            });
+
+            countryInput.addEventListener('focus', function() {
+                if (countryList.children.length > 0) {
+                    countryList.classList.add('show');
+                }
+            });
+
+            document.addEventListener('click', function(e) {
+                if (e.target !== countryInput) {
+                    countryList.classList.remove('show');
+                }
+            });
+
+            // Close dropdown when scrolling on mobile
+            window.addEventListener('scroll', function() {
+                countryList.classList.remove('show');
+            }, { passive: true });
+        }
+
+        // Render country list
+        function renderCountryList(countriesToShow) {
+            countryList.innerHTML = '';
+            
+            if (countriesToShow.length === 0) {
+                countryList.classList.remove('show');
+                return;
+            }
+
+            countriesToShow.forEach(country => {
+                const div = document.createElement('div');
+                div.classList.add('country-item');
+                div.textContent = country;
+                div.addEventListener('click', function() {
+                    countryInput.value = country;
+                    countryList.classList.remove('show');
+                    // Close keyboard on mobile after selection
+                    countryInput.blur();
+                });
+                countryList.appendChild(div);
+            });
+
+            countryList.classList.add('show');
+        }
+
+        // Setup navigation between sections
+        function setupNavigation() {
+            nextBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (validateSection(currentSection)) {
+                        navigateToSection(currentSection + 1);
+                    }
+                });
+            });
+
+            prevBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    navigateToSection(currentSection - 1);
+                });
+            });
+        }
+
+        // Validate current section
+        function validateSection(sectionIndex) {
+            const section = formSections[sectionIndex];
+            const inputs = section.querySelectorAll('input[required]');
+            let isValid = true;
+
+            // Reset all error messages first
+            section.querySelectorAll('.error-message').forEach(msg => {
+                msg.style.display = 'none';
+            });
+
+            inputs.forEach(input => {
+                // Special validation for radio buttons
+                if (input.type === 'radio') {
+                    const radioGroup = document.getElementsByName(input.name);
+                    const isChecked = Array.from(radioGroup).some(radio => radio.checked);
+                    
+                    if (!isChecked) {
+                        document.getElementById(`${input.name}-error`).style.display = 'block';
+                        radioGroup.forEach(radio => {
+                            radio.nextElementSibling.classList.add('invalid');
+                        });
+                        isValid = false;
+                    } else {
+                        radioGroup.forEach(radio => {
+                            radio.nextElementSibling.classList.remove('invalid');
+                        });
+                    }
+                } else {
+                    // Validation for text/number inputs
+                    if (!input.value) {
+                        document.getElementById(`${input.id}-error`).style.display = 'block';
+                        input.classList.add('invalid');
+                        isValid = false;
+                    } else {
+                        input.classList.remove('invalid');
+                        // Additional validation for age
+                        if (input.id === 'age') {
+                            const age = parseInt(input.value);
+                            if (isNaN(age) || age < 3 || age > 120) {
+                                document.getElementById('age-error').style.display = 'block';
+                                input.classList.add('invalid');
+                                isValid = false;
+                            }
+                        }
+                    }
+                }
+            });
+
+            if (!isValid) {
+                section.classList.add('animate__animated', 'animate__headShake');
+                setTimeout(() => {
+                    section.classList.remove('animate__animated', 'animate__headShake');
+                }, 1000);
+                
+                // Scroll to first error on mobile
+                const firstError = section.querySelector('.invalid');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+
+            return isValid;
+        }
+
+        // Navigate to specific section
+        function navigateToSection(sectionIndex) {
+            if (sectionIndex < 0 || sectionIndex >= formSections.length) return;
+
+            formSections[currentSection].classList.remove('active');
+            formSections[sectionIndex].classList.add('active');
+            currentSection = sectionIndex;
+            updateProgressBar();
+
+            // Scroll to top of form on mobile
+            if (window.innerWidth <= 600) {
+                document.querySelector('.form-section.active').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Setup form submission
+        function setupFormSubmission() {
+            surveyForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (validateSection(currentSection)) {
+                    // 1. FIRST - Immediately show hearts when submit is pressed
+                    for (let i = 0; i < 12; i++) {
+                        createHeart(); // Hearts appear instantly
+                    }
+                    
+                    // 2. THEN - After hearts are visible, show confirmation
+                    setTimeout(() => {
+                        // Hide keyboard on mobile
+                        document.activeElement.blur();
+                        
+                        // Show popup and confetti
+                        showConfirmationPopup();
+                        createConfetti();
+                    }, 100); // Short delay to ensure hearts render first
+                }
+            });
+        }
+
+        // Show confirmation popup
+        function showConfirmationPopup() {
+            confirmationPopup.classList.add('show');
+            
+            // Create floating hearts
+            for (let i = 0; i < 8; i++) {
+                createHeart();
+            }
+        }
+
+        // Close confirmation popup
+        closePopupBtn.addEventListener('click', function() {
+            confirmationPopup.classList.remove('show');
+            // Reset form
+            surveyForm.reset();
+            navigateToSection(0); 
+        });
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#6c5ce7', '#a29bfe', '#fd79a8', '#00b894', '#fdcb6e'];
+            
+            for (let i = 0; i < 80; i++) { // Reduced number for mobile performance
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = `${Math.random() * 100}vw`;
+                confetti.style.top = '-10px';
+                confetti.style.width = `${Math.random() * 8 + 4}px`;
+                confetti.style.height = `${Math.random() * 8 + 4}px`;
+                confetti.style.animation = `confetti-fall ${Math.random() * 3 + 2}s linear forwards`;
+                confetti.style.animationDelay = `${Math.random() * 0.5}s`;
+                
+                document.body.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // Heart creation function (with 2.5s duration)
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.top = `${Math.random() * 100}vh`;
+            heart.style.animationDuration = `${Math.random() * 3 + 2}s`;
+            heart.style.animationDelay = `${Math.random() * 2}s`;
+            
+            document.body.appendChild(heart);
+            
+            // Remove heart after 2.5 seconds
+            setTimeout(() => {
+                heart.remove();
+            }, 2500);
+        }
+
+        // Initialize the form
+        document.addEventListener('DOMContentLoaded', initForm);
+    </script>
+</body>
+</html>

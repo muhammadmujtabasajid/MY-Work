@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Grid Practice</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      width: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 150px 150px; /* 2 columns */
+      grid-template-rows: 150px 150px;    /* 2 rows */
+      gap: 5px; /* spacing between boxes */
+    }
+
+    .item {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size: 20px;
+      color: white;
+    }
+
+    .red { background-color: #E72F24; }
+    .blue { background-color: #004592; }
+    .yellow { background-color: #F9D01E; color: black; }
+    .white { background-color: #F0F1EC; color: black; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="item red">Red</div>
+    <div class="item blue">Blue</div>
+    <div class="item yellow">Yellow</div>
+    <div class="item white">White</div>
+  </div>
+</body>
+</html>

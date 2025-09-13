@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Single C++ File (Current)",
+      "type": "shell",
+      "command": "cmd.exe",
+      "args": [
+        "/c",
+        "g++ \"${file}\" -o \"${fileDirname}\\${fileBasenameNoExtension}.exe\" && \"${fileDirname}\\${fileBasenameNoExtension}.exe\""
+      ],
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "Compile and run the current single C++ file"
+    },
+    {
+      "label": "Run Multi-file Project",
+      "type": "shell",
+      "command": "cmd.exe",
+      "args": [
+        "/c",
+        "g++ \"${fileDirname}\\main.cpp\" \"${fileDirname}\\student.cpp\" -o \"${fileDirname}\\main.exe\" && \"${fileDirname}\\main.exe\""
+      ],
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "Compile and run multi-file C++ project"
+    }
+  ],
+  "python-envs.defaultEnvManager": "ms-python.python:system",
+  "python-envs.pythonProjects": []
+}
